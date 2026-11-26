@@ -32,6 +32,7 @@ python3 -m http.server -d site 8000
 ```
 
 浏览器打开 `http://127.0.0.1:8000/`。要 bash：Linux、macOS、Windows 的 Git Bash 都行。
+> **装不上 zensical 时**：这包发布得新，部分镜像还没同步，清华源实测会对 pip 直接返回 403。换阿里云源即可 —— `pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/`。
 
 ## 目录
 
