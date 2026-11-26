@@ -1,0 +1,114 @@
+# 示例站 · Zensical 配置
+# 引擎是 Zensical（Material for MkDocs 的后继），直接读这份文件。
+# 根目录的 rebuild.sh 会把它复制成临时配置，把产物目录改到 site.new 再构建。
+site_name: 示例站
+site_url: https://example.com/
+site_description: 一套纯黑白、瑞士式栅格的文档站模板
+
+theme:
+  name: material
+  variant: modern
+  language: zh
+  # 字体全部自托管，关掉主题自己那套 Google Fonts 请求
+  font: false
+  logo: assets/logo-light.svg
+  favicon: assets/favicon.svg
+  icon:
+    logo: material/book-open-page-variant-outline
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切到深色
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切到浅色
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.path
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tooltips
+    - toc.follow
+
+nav:
+  - 首页: index.md
+  - 指南:
+      - 总览: guide/index.md
+      - 快速开始: guide/start.md
+      - 写内容: guide/write.md
+      - 配色与字体: guide/theme.md
+  - 示例:
+      - 总览: demo/index.md
+      - 排版与组件: demo/typography.md
+      - 页面机制: demo/mechanics.md
+  - 关于本模板: about.md
+
+plugins:
+  - search:
+      lang: zh
+
+markdown_extensions:
+  - zensical.extensions.glightbox
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: bw-mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+# 改完任何 CSS / JS，把带 ?v= 的地址里的日期往上加一天。
+# 地址不变的话浏览器拿的是缓存里的旧文件，改了半天看不到变化。
+extra_css:
+  - stylesheets/glightbox.min.css
+  - stylesheets/extra.css
+  - stylesheets/swiss.css?v=20261126
+
+extra_javascript:
+  - javascripts/glightbox.min.js
+  - javascripts/mathjax.js
+  - javascripts/mermaid.js
+  - javascripts/secnum.js
+  - javascripts/scrollbar.js
+  - javascripts/backtop.js
+  - javascripts/charcount.js
+  - javascripts/search.js
+  - javascripts/home-gaps.js
+  - javascripts/home-mark.js?v=20261126

@@ -1,0 +1,38 @@
+# 第三方组件与素材
+
+本仓的 MIT 许可（见 `LICENSE`）只覆盖本仓自己写的代码、样式、文案与图标。
+下面这些是别人的东西，按各自许可随仓分发，许可以原文为准。
+
+## 随仓打包的依赖
+
+| 组件 | 许可 | 位置 |
+| --- | --- | --- |
+| Zensical | MIT | 从 PyPI 安装，不随仓分发 |
+| Mermaid（打包文件里是 11.17.2） | MIT | `docs/javascripts/mermaid.min.js` |
+| MathJax | Apache-2.0 | `docs/javascripts/mathjax-tex-svg.js` |
+| GLightbox | MIT | `docs/javascripts/glightbox.min.js`、`docs/stylesheets/glightbox.min.css` |
+| Noto Sans CJK SC | SIL OFL 1.1 | `docs/assets/fonts/noto-sans-sc-*.woff2` |
+| Noto Serif SC | SIL OFL 1.1 | `docs/assets/fonts/noto-serif-sc-*.woff2` |
+
+字体是原始字体的**子集**（只保留站内用到的字符），字形未作修改，版权行仍留在字体的名字表里：
+
+```text
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Copyright 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+```
+
+OFL 全文见 `docs/assets/fonts/OFL.txt`。
+
+三个 JS / CSS 打包文件按上游发布版原样放入，未作修改，方便离线与不发外网请求；
+需要升级时从各自的 npm 包取新版，替换同名文件即可，数学与图表的版本差异由各自的加载脚本兜住。
+
+## 素材
+
+| 文件 | 来源 | 许可 |
+| --- | --- | --- |
+| `docs/assets/textures/paper.png`、`natural-paper.png` | [Transparent Textures](https://www.transparenttextures.com/) | CC BY 3.0 |
+| `docs/assets/textures/grain.png`、`contour.svg`、`letter.svg` | 本仓自制 | MIT |
+| `docs/assets/logo-light.svg`、`logo-dark.svg`、`favicon.svg`、`favicon-32.png`、`apple-touch-icon.png`、`favicon.ico` | 由 `tools/logo-gen.py` 生成 | MIT |
+
+换成自己的内容时，这几张纹理和这枚标志都可以直接删掉，但要同步改
+`docs/stylesheets/swiss.css` 里引用它们的 `url()`。

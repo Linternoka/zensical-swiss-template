@@ -1,0 +1,8 @@
+# 构建依赖（装进仓根目录的 .venv）
+# 引擎：Zensical，读 mkdocs.yml，产物是纯静态文件
+zensical==0.0.74
+# 引擎的扩展依赖，superfences / arithmatex / 表格等都在这
+pymdown-extensions==12.3
+
+# 可选：只有重跑 tools/logo-gen.py 生成 PNG / ICO 图标时才需要
+# pillow==12.3.0

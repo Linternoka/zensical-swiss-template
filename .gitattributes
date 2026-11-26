@@ -1,0 +1,6 @@
+# 全部按 LF 存盘与检出：重建脚本是 bash，CRLF 会让它直接报 $'\r': command not found
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.woff2 binary

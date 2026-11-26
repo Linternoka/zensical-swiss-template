@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="示例站">
+<rect width="32" height="32" rx="6" fill="#0a0a0a"/>
+<g transform="translate(5,5)">
+<defs><clipPath id="plane"><path d="M2.73,4.84 L17.67,2.34 L22.20,15.29 L7.26,17.79 Z"/></clipPath></defs>
+<path class="mk-sheet mk-s1" d="M2.73,4.84 L17.67,2.34 L22.20,15.29 L7.26,17.79 Z" fill="#fcfcfb" fill-opacity="1.00"/>
+<g class="mk-arrow"><path d="M10.22,21.66 L11.81,16.03 L14.09,16.67 L12.40,10.29 L7.64,14.86 L9.92,15.50 L8.34,21.13 Z" fill="#fcfcfb" stroke="#fcfcfb" stroke-width="0.50" stroke-linejoin="round"/></g>
+<g clip-path="url(#plane)"><path class="mk-arrow-body" d="M10.22,21.66 L11.81,16.03 L14.09,16.67 L12.40,10.29 L7.64,14.86 L9.92,15.50 L8.34,21.13 Z" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="0.50" stroke-linejoin="round"/></g>
+</g>
+</svg>

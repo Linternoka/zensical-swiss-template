@@ -1,0 +1,13 @@
+# 构建虚拟环境与产物
+.venv/
+site/
+site.new/
+site.old/
+.mkdocs.build.yml
+.cache/
+__pycache__/
+
+# 编辑器与系统杂物
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,2573 @@
+/* ==========================================================================
+   swiss.css — 2026-11-24 瑞士大字方向（主人指定样稿 A）
+   只做覆盖，不动 extra.css 的既有规则；从 mkdocs.yml 摘掉本文件即回滚。
+   字体：思源黑体子集（Noto Sans CJK SC，2185 字），正文仍是思源宋体。
+   ========================================================================== */
+
+/* ── 思源黑体：标题、导航、数字、元信息 ── */
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/noto-sans-sc-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/noto-sans-sc-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── 纸墨变量 ── */
+body {
+  --sw-sans: "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sw-ink: #0a0a0a;
+  --sw-paper: #fcfcfb;
+  --sw-desk: #f1f1ed;
+  --sw-rule: #cfcfc9;
+  --sw-mute: #6f6f69;
+}
+body[data-md-color-scheme="slate"] {
+  --sw-ink: #f2f1ed;
+  --sw-paper: #0b0b0b;
+  --sw-desk: #050505;
+  --sw-rule: #2a2a28;
+  --sw-mute: #8a8880;
+}
+
+/* ── 全站：标题与界面文字换黑体，正文保持宋体 ── */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-header,
+.md-tabs,
+.md-nav,
+.md-search,
+.md-footer,
+.md-typeset .admonition-title,
+.md-typeset table th {
+  font-family: var(--sw-sans);
+}
+
+.md-typeset h1 { letter-spacing: -.022em; }
+.md-typeset h2 { letter-spacing: -.012em; }
+.md-typeset h3 { letter-spacing: -.008em; }
+
+/* 数字统一用等宽数位，表格与元信息不会跳动 */
+.md-typeset,
+.md-typeset table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   首页：去掉左导航，内容铺满
+   ========================================================================== */
+
+body:has(.home) .md-sidebar { display: none; }
+body:has(.home) .md-main,
+body:has(.home) .md-main__inner,
+body:has(.home) .md-grid,
+body:has(.home) .md-content,
+body:has(.home) .md-content__inner,
+body:has(.home) .md-typeset {
+  margin: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  border-left: none;
+}
+body:has(.home) .md-content__inner::before,
+body:has(.home) .md-content__inner::after { display: none; }
+
+.home { padding-bottom: 72px; }
+
+/* 区块共用的左右边距 */
+.home > .home-masthead,
+
+.home > .home-h2,
+
+.home > .home-ledger,
+
+.home > .home-foot {
+  padding-left: 56px;
+  padding-right: 56px;
+}
+
+/* ── 报头：flex 两列，lead 在左、数字在右 ── */
+.home .home-masthead {
+  display: grid;
+  grid-template-columns: 54fr 46fr;
+  align-items: start;
+  column-gap: 0;
+  border-top: none;
+  border-bottom: none;
+  background: none;
+  margin: 0;
+  padding-top: 100px;
+  padding-bottom: 56px;
+}
+
+.home .home-masthead::before {
+  content: "PERSONAL ARCHIVE · 2026";
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: block;
+  font-family: var(--sw-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .26em;
+  color: var(--sw-mute);
+  margin-bottom: 30px;
+}
+
+.md-typeset .home .home-title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-family: var(--sw-sans);
+  font-size: clamp(110px, 13.4vw, 196px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.05em;
+  margin: 0;
+  color: var(--sw-ink);
+}
+
+.md-typeset .home .home-lead {
+  grid-area: auto;
+  grid-column: 1;
+  grid-row: 3;
+  box-sizing: border-box;
+  margin: 46px 0 0;
+  padding: 28px 40px 0 0;
+  border-top: 1px solid var(--sw-ink);
+  font-family: var(--sw-sans);
+  font-size: 17px;
+  line-height: 1.72;
+  letter-spacing: 0;
+  max-width: none;
+  text-wrap: pretty;
+  color: var(--sw-ink);
+}
+
+.md-typeset .home .home-meta {
+  grid-column: 2;
+  grid-row: 3;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 54px;
+  margin: 46px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--sw-ink);
+  font-family: var(--sw-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.home .home-meta span {
+  display: block;
+  border: none;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: .14em;
+  color: var(--sw-mute);
+}
+
+.home .home-meta span + span::before { display: none; }
+
+.home .home-meta b {
+  display: block;
+  font-size: 46px;
+  font-weight: 700 !important;
+  line-height: 1;
+  letter-spacing: -.035em;
+  color: var(--sw-ink);
+  margin-bottom: 10px;
+}
+
+.home .home-meta .home-meta-date {
+  font-size: 11px;
+  letter-spacing: .1em;
+  padding-bottom: 6px;
+  white-space: nowrap;
+}
+
+/* ── 目录 ── */
+.home .home-h2 {
+  font-family: var(--sw-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--sw-mute);
+  margin: 68px 0 18px;
+  padding-top: 0;
+  display: block;
+}
+
+.md-typeset .home-h2::before,
+.md-typeset .home-h2::after {
+  content: none;
+  display: none;
+}
+
+.home .home-index {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1px;
+  background: var(--sw-rule);
+  border-top: 1px solid var(--sw-rule);
+  border-bottom: 1px solid var(--sw-rule);
+  padding: 0;
+  counter-reset: sw;
+}
+
+.home .home-row {
+  display: flex;
+  flex-direction: column;
+  /* 卡片本身透明。它叠在 .md-content 的 93% 纸面之上，
+     再给自己上 93% 就变成 99.5% 不透明，底纹彻底看不见了。 */
+  background: transparent;
+  border: none;
+  padding: 32px 26px 34px;
+  min-height: 206px;
+  text-decoration: none;
+  counter-increment: sw;
+  transition: background .35s ease;
+}
+
+.home .home-row::before {
+  content: counter(sw, decimal-leading-zero);
+  font-family: var(--sw-sans);
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--sw-mute);
+  margin-bottom: auto;
+}
+
+.home .home-row-name {
+  display: block;
+  font-family: var(--sw-sans);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -.02em;
+  color: var(--sw-ink);
+  margin-top: 26px;
+}
+
+.home .home-row-desc {
+  display: block;
+  font-family: var(--sw-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--sw-mute);
+  margin-top: 12px;
+}
+
+.home .home-row-count {
+  display: block;
+  align-self: flex-end;
+  font-family: var(--sw-sans);
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--sw-mute);
+  margin-top: 16px;
+  grid-area: auto;
+}
+
+.home .home-row-count small {
+  font-size: 10px;
+  letter-spacing: .1em;
+  margin-left: 2px;
+}
+
+.home .home-row:hover { background: #f2f2ee !important; }
+body[data-md-color-scheme="slate"] .home .home-row:hover { background: #141412 !important; }
+
+/* 12 栏切法：5+7 / 4+4+4 / 7+5 / 6+6 */
+.home .home-row:nth-child(1) { grid-column: span 5; }
+.home .home-row:nth-child(2) { grid-column: span 7; }
+.home .home-row:nth-child(3),
+.home .home-row:nth-child(4),
+.home .home-row:nth-child(5) { grid-column: span 4; }
+.home .home-row:nth-child(6) { grid-column: span 7; }
+.home .home-row:nth-child(7) { grid-column: span 5; }
+.home .home-row:nth-child(8),
+.home .home-row:nth-child(9),
+.home .home-row:nth-child(10) { grid-column: span 4; }
+
+.home .home-row:nth-child(1) .home-row-name { font-size: 44px; }
+.home .home-row:nth-child(6) .home-row-name { font-size: 38px; }
+
+/* ── 最近更新 ── */
+.home .home-ledger {
+  list-style: none;
+  margin: 0;
+  padding-left: 56px;
+  padding-right: 56px;
+  /* 顶线交给第一条自己画：画在容器上是 0→100% 全宽，和往里缩了 56px 的
+     日期、文字对不上，看着像一条顶头的横杠。 */
+  border-top: none;
+}
+.home .home-ledger > li:first-child {
+  border-top: 1px solid var(--sw-ink);
+}
+
+.home .home-ledger li {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 28px;
+  align-items: baseline;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--sw-rule);
+  font-family: var(--sw-sans);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.home .home-ledger time {
+  font-family: var(--sw-sans);
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--sw-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.home .home-ledger li::before { display: none; }
+
+/* ── 页脚说明 ── */
+.home .home-foot {
+  margin: 34px 0 0;
+  font-family: var(--sw-sans);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: .01em;
+  color: var(--sw-mute);
+}
+
+/* ==========================================================================
+   窄屏
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .home .home-masthead {
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+  .md-typeset .home .home-lead,
+  .md-typeset .home .home-meta {
+    grid-column: 1 / -1;
+  }
+  .md-typeset .home .home-lead { grid-row: 3; margin-top: 34px; padding-right: 0; }
+  .md-typeset .home .home-meta { grid-row: 4; margin-top: 30px; }
+  .home .home-meta { justify-content: flex-start; }
+  .home .home-row:nth-child(n) { grid-column: span 6; }
+  .home .home-row:nth-child(1),
+  .home .home-row:nth-child(2) { grid-column: span 12; }
+}
+
+@media (max-width: 760px) {
+  .home > .home-masthead,
+
+  .home > .home-h2,
+
+  .home > .home-ledger,
+
+  .home > .home-foot {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .home .home-ledger { padding-left: 24px; padding-right: 24px; }
+  .home .home-masthead { padding-top: 52px; }
+  .md-typeset .home .home-title {
+    font-size: 17.5vw;
+    letter-spacing: -.045em;
+  }
+  .home .home-masthead::before { margin-bottom: 22px; letter-spacing: .2em; }
+  .home .home-lead { font-size: 15px; padding-right: 0; }
+  .home .home-meta { gap: 32px; }
+  .home .home-meta b { font-size: 34px; }
+  .home .home-row:nth-child(n) { grid-column: span 12; min-height: 0; padding: 24px 22px 26px; }
+  .home .home-row-name,
+  .home .home-row:nth-child(1) .home-row-name,
+  .home .home-row:nth-child(6) .home-row-name { font-size: 25px; }
+  .home .home-ledger li { grid-template-columns: 1fr; gap: 4px; }
+  .home .home-h2 { margin-top: 56px; }
+}
+
+/* ==========================================================================
+   2026-11-24 第二轮：按主人反馈逐条改
+   ========================================================================== */
+
+/* 1. h2 方块贴在正文脊线上，像时间轴节点 —— 两个都去掉，靠字号和留白分节 */
+.md-typeset h2::before,
+.md-typeset h3::before {
+  content: none !important;
+  display: none !important;
+}
+/* 2026-11-25：这条原本把左边框清零，右边缘那条 1px 就变成了孤零零的亮线。
+   纸面要么两边都有线，要么两边都没有；保留两边。 */
+/* 2026-11-25：这条原本恢复左边框，现在两边都不画线了 */
+@media screen and (min-width: 76.25em) {
+  body.has-sidenav .md-content { border-left: 0 !important; border-right: 0 !important; }
+}
+
+/* 3. 最近更新：整行可悬停 */
+.home .home-ledger li {
+  padding: 17px 0;
+  transition: background .22s ease;
+}
+.home .home-ledger li:hover { background: #f1f1ed; }
+body[data-md-color-scheme="slate"] .home .home-ledger li:hover { background: #101010; }
+
+/* 4. 正文加宽：桌面端 61rem → 82rem，两侧栏不变，中间多出约 200px */
+@media screen and (min-width: 76.25em) {
+  .md-grid { max-width: 82rem; }
+  .md-sidebar--primary { padding-left: 14px; }
+  .md-sidebar--secondary { padding-right: 6px; }
+}
+
+/* 5. 下载按钮：Material 的圆角胶囊换成方角描边 */
+.md-typeset .md-button {
+  border-radius: 0 !important;
+  border: 1px solid var(--sw-ink) !important;
+  background: transparent !important;
+  color: var(--sw-ink) !important;
+  box-shadow: none !important;
+  font-family: var(--sw-sans);
+  font-size: 12px;
+  letter-spacing: .06em;
+  padding: 5px 14px;
+  margin-left: 4px;
+  vertical-align: baseline;
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  background: var(--sw-ink) !important;
+  color: var(--sw-paper) !important;
+  border-color: var(--sw-ink) !important;
+}
+
+/* 6. 侧栏减淡：字号降一档、去掉背景块，让中间正文说话 */
+.md-sidebar .md-nav { font-size: .78rem; }
+.md-sidebar .md-nav__link { padding: .3rem 0; }
+.md-sidebar .md-nav__title {
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--sw-rule);
+  font-family: var(--sw-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  color: var(--sw-mute);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+.md-sidebar--secondary .md-nav__link {
+  font-size: .72rem;
+  line-height: 1.45;
+  padding: .22rem 0;
+  color: var(--sw-mute);
+}
+.md-sidebar--secondary .md-nav__link:hover,
+.md-sidebar--secondary .md-nav__link--active {
+  color: var(--sw-ink);
+}
+
+/* 当前项：黑底反白块换成加粗 + 左侧竖线 */
+.md-sidebar .md-nav__link {
+  border-radius: 0 !important;
+}
+.md-sidebar .md-nav__link--active {
+  background: none !important;
+  color: var(--sw-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: none;
+}
+.md-sidebar a.md-nav__link--active {
+  box-shadow: inset 2px 0 0 var(--sw-ink);
+  padding-left: 10px !important;
+}
+.md-sidebar .md-nav__link:hover { background: #f1f1ed; }
+body[data-md-color-scheme="slate"] .md-sidebar .md-nav__link:hover { background: #151513; }
+
+/* ==========================================================================
+   2026-11-24 第三轮：纸面、灰阶层次与纵深
+   瑞士派的「质感」不靠阴影和玻璃，靠三件事：
+   ① 桌面与纸的关系（外侧压暗一档，正文区是浮在上面的纸）
+   ② 纸纹（印刷网点，极轻，全局一层）
+   ③ 灰阶分层（页头最亮、侧栏次之、正文纸白、页脚最沉）
+   ========================================================================== */
+
+/* ① 桌面压暗一档，正文区回到纸白并补一条纸边 */
+body {
+  background-color: #f1f1ed;
+}
+body[data-md-color-scheme="slate"] {
+  background-color: #050505;
+}
+
+/* 2026-11-25：纸面不再描边。只有左右两条竖线、上下没有，等于给纸开了个
+   开口框，不如干脆不画——靠背景差一档 + 阴影区分就够。 */
+.md-content {
+  background: var(--sw-paper);
+}
+
+/* ② 纸纹：两层。低频是纸张厚薄不均，高频是纤维颗粒。
+   低频层用 600px、baseFrequency 0.012，避免 180px 那种一眼看出的重复。 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: .12;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+body[data-md-color-scheme="slate"]::before {
+  opacity: .04;
+  mix-blend-mode: screen;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: .22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+body[data-md-color-scheme="slate"]::after {
+  opacity: .05;
+  mix-blend-mode: screen;
+}
+
+/* ③ 灰阶分层：页头最亮，侧栏次之，页脚最沉 */
+.md-header {
+  background-color: #ffffff;
+  box-shadow: none;
+}
+body[data-md-color-scheme="slate"] .md-header {
+  background-color: #0d0d0d;
+}
+
+.md-tabs {
+  background-color: #ffffff;
+}
+body[data-md-color-scheme="slate"] .md-tabs {
+  background-color: #0d0d0d;
+}
+
+/* 表格表头与代码块各沉一档，跟纸面分开 */
+.md-typeset table:not([class]) th {
+  background-color: #f1f1ed;
+}
+body[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: #161614;
+}
+
+.md-typeset pre > code {
+  background-color: #f6f6f2;
+}
+body[data-md-color-scheme="slate"] .md-typeset pre > code {
+  background-color: #111110;
+}
+
+/* ④ 纸的厚度：极轻的投影，让正文区从桌面上浮起来 */
+.md-content {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .035), 0 14px 30px -20px rgba(0, 0, 0, .12);
+}
+body[data-md-color-scheme="slate"] .md-content {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 14px 30px -20px rgba(0, 0, 0, .9);
+}
+body:has(.home) .md-content { box-shadow: none; }
+
+/* ⑤ 版心参考线：宽屏下按 12 栏在正文上画极淡竖线，露出排版骨架 */
+@media screen and (min-width: 76.25em) {
+  body:has(.home) .md-content__inner::after { display: none; }
+}
+
+/* ⑦ 搜索：默认只留一个放大镜，不再是一整个带框的输入按钮 */
+.md-search__button {
+  width: 34px !important;
+  height: 32px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  font-size: 0 !important;
+  color: var(--sw-ink) !important;
+  position: relative;
+  overflow: hidden;
+}
+.md-search__button::before {
+  content: "" !important;
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor !important;
+  background-image: none !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.24 4.25 1.42-1.42-4.25-4.24A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.24 4.25 1.42-1.42-4.25-4.24A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+}
+.md-search__button::after { content: none !important; }
+.md-search__button:hover,
+.md-search__button:focus-visible {
+  border: 0 !important;
+  background: none !important;
+  color: var(--sw-ink) !important;
+}
+
+/* ⑧ 自建搜索层：方角、1px 线、黑体标题 */
+.bw-search {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--sw-paper);
+  display: flex;
+  flex-direction: column;
+}
+.bw-search[hidden] { display: none; }
+.bw-search__bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 56px 24px;
+  border-bottom: 1px solid var(--sw-ink);
+}
+.bw-search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font-family: var(--sw-sans);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--sw-ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.bw-search__input::placeholder { color: #b9b9b2; font-weight: 400; }
+.bw-search__input::-webkit-search-cancel-button { display: none; }
+.bw-search__hint {
+  font-family: var(--sw-sans);
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--sw-mute);
+  white-space: nowrap;
+}
+.bw-search__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 56px 60px;
+}
+.bw-search__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  padding: 16px 12px;
+  margin: 0 -12px;
+  border-bottom: 1px solid var(--sw-rule);
+  text-decoration: none;
+  color: var(--sw-ink);
+}
+.bw-search__row:hover,
+.bw-search__row.is-active { background: #f1f1ed; }
+body[data-md-color-scheme="slate"] .bw-search__row:hover,
+body[data-md-color-scheme="slate"] .bw-search__row.is-active { background: #151513; }
+.bw-search__t {
+  font-family: var(--sw-sans);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.bw-search__p {
+  font-family: var(--sw-sans);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--sw-mute);
+  align-self: center;
+}
+.bw-search__x {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sw-mute);
+}
+.bw-search__empty {
+  padding: 48px 12px;
+  font-family: var(--sw-sans);
+  font-size: 13px;
+  color: var(--sw-mute);
+}
+@media (max-width: 760px) {
+  .bw-search__bar { padding: 18px 24px; gap: 14px; }
+  .bw-search__input { font-size: 22px; }
+  .bw-search__list { padding: 0 24px 40px; }
+  .bw-search__hint { display: none; }
+}
+
+/* ==========================================================================
+   2026-11-24 第六轮：玻璃顶栏、侧栏按 Notion 规格重排
+   玻璃配方：半透明底 + saturate(180%) blur(20px)（Apple 那套），
+   只在顶栏这一块用，其余仍是纸面，避免通篇玻璃。
+   侧栏规格取自 Notion 公开 CSS 的提取：13px 字、32px 行、hover rgba(0,0,0,.045)。
+   ========================================================================== */
+
+.md-header {
+  background: rgba(252, 252, 251, .58) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: none;
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+}
+body[data-md-color-scheme="slate"] .md-header {
+  background: rgba(11, 11, 11, .6) !important;
+  border-bottom-color: rgba(255, 255, 255, .09);
+}
+
+.md-tabs {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(0, 0, 0, .05);
+}
+body[data-md-color-scheme="slate"] .md-tabs {
+  border-bottom-color: rgba(255, 255, 255, .06);
+}
+
+.md-header__title { font-size: 15px !important; letter-spacing: -.01em; }
+.md-header__topic { font-size: 15px !important; }
+
+.md-tabs__link {
+  margin-top: 0;
+  font-size: 13px;
+  padding: 0 .72rem;
+  opacity: .6;
+}
+.md-tabs__link--active,
+.md-tabs__link:hover { opacity: 1; }
+
+/* ── 侧栏 ── */
+.md-sidebar--primary { padding-top: 16px; }
+.md-sidebar--primary .md-nav { font-size: 13px; }
+.md-sidebar--primary .md-nav__link {
+  padding: .34rem 0;
+  border-radius: 3px;
+  line-height: 1.5;
+}
+
+.md-sidebar--primary .md-nav__container {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border-radius: 3px;
+  transition: background .15s ease;
+}
+.md-sidebar--primary .md-nav__container:hover { background: rgba(0, 0, 0, .045); }
+body[data-md-color-scheme="slate"] .md-sidebar--primary .md-nav__container:hover { background: rgba(255, 255, 255, .06); }
+.md-sidebar--primary .md-nav__container > a.md-nav__link { flex: 1 1 auto; min-width: 0; padding: .34rem 0; }
+.md-sidebar--primary .md-nav__container > label.md-nav__link {
+  flex: 0 0 auto;
+  padding: .34rem 2px;
+  background: none !important;
+  opacity: .45;
+}
+.md-sidebar--primary .md-nav__container > label.md-nav__link:hover { opacity: .9; }
+.md-sidebar--primary .md-nav__container .md-nav__link:hover { background: none !important; }
+
+/* 当前项：浅底 + 加粗，不再用左侧竖线 */
+.md-sidebar--primary a.md-nav__link--active {
+  background: rgba(0, 0, 0, .06) !important;
+  box-shadow: none !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+  border-radius: 3px;
+  font-weight: 600 !important;
+}
+body[data-md-color-scheme="slate"] .md-sidebar--primary a.md-nav__link--active {
+  background: rgba(255, 255, 255, .08) !important;
+}
+
+/* ==========================================================================
+   2026-11-24 第七轮：表格不再出血，横向滚动条收掉
+   extra.css 给 .md-typeset__table 写了 width: calc(100% + 1rem)，
+   表格永远比容器宽 1rem，于是每张表下面都挂一条滚动条。
+   ========================================================================== */
+
+@media screen and (min-width: 76.25em) {
+  .md-typeset .md-typeset__table {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+}
+
+/* 真溢出时（窄屏长表格），滚动条也做细做淡，不再是一条黑杠 */
+.md-typeset__scrollwrap,
+.md-typeset__table {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, .16) transparent;
+}
+body[data-md-color-scheme="slate"] .md-typeset__scrollwrap,
+body[data-md-color-scheme="slate"] .md-typeset__table {
+  scrollbar-color: rgba(255, 255, 255, .18) transparent;
+}
+.md-typeset__scrollwrap::-webkit-scrollbar,
+.md-typeset__table::-webkit-scrollbar {
+  height: 2px !important;
+  background: transparent;
+}
+.md-typeset__scrollwrap::-webkit-scrollbar-thumb,
+.md-typeset__table::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, .16) !important;
+  border-radius: 0 !important;
+}
+body[data-md-color-scheme="slate"] .md-typeset__scrollwrap::-webkit-scrollbar-thumb,
+body[data-md-color-scheme="slate"] .md-typeset__table::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .18) !important;
+}
+
+/* ==========================================================================
+   2026-11-24 第八轮：两侧栏对称
+   ① 右栏「目录」压住条目 → 给标题加底色与层级
+   ② 左右字号统一到 13px
+   ③ 左栏补一个和右栏对称的总标题
+   ④ 左栏箭头离正文太近 → 拉开间距
+   ========================================================================== */
+
+/* ① TOC 标题：滚到上面时用桌面色挡住下面的条目 */
+.md-sidebar--secondary .md-nav__title {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--sw-desk);
+  padding-top: 2px;
+}
+
+/* ② 字号统一 */
+.md-sidebar--secondary .md-nav { font-size: 13px; }
+.md-sidebar--secondary .md-nav__link {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: .3rem 0;
+}
+
+/* ③ 左栏总标题，跟右栏的「目录」对称 */
+.md-sidebar--primary .md-nav[data-md-level="0"]::before {
+  content: "站点目录";
+  display: block;
+  font-family: var(--sw-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  color: var(--sw-mute);
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--sw-rule);
+}
+
+/* ④ 箭头与文字、与右边缘都留出呼吸 */
+.md-sidebar--primary .md-nav__container {
+  gap: 8px;
+  padding: 0 8px 0 6px;
+}
+.md-sidebar--primary .md-nav__container > label.md-nav__link {
+  padding: .34rem 0;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   2026-11-24 第九轮：纹理换成真正铺得出来的印刷网点
+   前面用 feTurbulence 叠在整页上层，白底上 multiply 之后对比几乎归零，
+   2 倍截图才勉强看见。改成写进底色的两组图案：
+   一组 4px 周期的网点（印刷网点），一组 3px 的交错点（纸纤维感）。
+   直接是 background-image，文字在上面，不会被盖。
+   ========================================================================== */
+
+body::before,
+body::after { display: none !important; }
+
+body {
+  background-color: var(--sw-desk);
+  background-image:
+    radial-gradient(rgba(0, 0, 0, .1) 0.7px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, .06) 0.6px, transparent 0.9px);
+  background-size: 6px 6px, 5px 5px;
+  background-position: 0 0, 2.5px 2.5px;
+  background-repeat: repeat, repeat;
+}
+
+body[data-md-color-scheme="slate"] {
+  background-color: var(--sw-desk);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, .09) 0.7px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, .05) 0.6px, transparent 0.9px);
+}
+
+.md-content {
+  background-color: var(--sw-paper);
+  background-image:
+    radial-gradient(rgba(0, 0, 0, .08) 0.7px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, .05) 0.6px, transparent 0.9px);
+  background-size: 6px 6px, 5px 5px;
+  background-position: 0 0, 2.5px 2.5px;
+  background-repeat: repeat, repeat;
+}
+
+body[data-md-color-scheme="slate"] .md-content {
+  background-color: var(--sw-paper);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, .07) 0.7px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, .045) 0.6px, transparent 0.9px);
+}
+
+/* ==========================================================================
+   2026-11-24 第十轮：顶栏收成一行、打印排除纹理
+   ========================================================================== */
+
+/* 桌面端把站名行与页签行并成一条：header 变 flex，tabs 接到标题右侧 */
+@media screen and (min-width: 76.25em) {
+  .md-header {
+    display: flex;
+    align-items: stretch;
+    height: auto;
+  }
+  .md-header__inner {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+  }
+  .md-header__title {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 9rem;
+    margin-left: 0;
+  }
+  .md-tabs {
+    flex: 0 0 auto;
+    max-width: 62rem;
+    height: auto;
+    display: flex;
+    align-items: stretch;
+  }
+  .md-tabs__list {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 0;
+    padding-right: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .md-tabs__list::-webkit-scrollbar { display: none; }
+  .md-tabs__item { flex: 0 0 auto; display: flex; align-items: stretch; }
+  .md-tabs__link {
+    display: flex;
+    align-items: center;
+    padding: 0 .72rem;
+  }
+  .md-header__option,
+  .md-header__source { margin-left: .4rem; }
+}
+
+/* 打印：纸纹与网点都不输出，正文回到纯黑白 */
+@media print {
+  body,
+  .md-content {
+    background-image: none !important;
+    background-color: #fff !important;
+  }
+  .md-header,
+  .md-tabs {
+    background: #fff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* ==========================================================================
+   2026-11-24 第十一轮：纹理定稿
+   前面两版都错在「怎么叠」：multiply 在亮底上只会整体变暗，圆点在暗底上就是脏。
+   定稿方案 —— 亮色用柔光云斑（低频、大尺度、只改明暗不改色相），
+   暗色直接不铺纹理：黑底上一粒灰都是脏的。
+   ========================================================================== */
+
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23n)'/%3E%3C/svg%3E") !important;
+  background-size: 600px 600px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  background-blend-mode: soft-light !important;
+}
+
+.md-content {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23n)'/%3E%3C/svg%3E") !important;
+  background-size: 600px 600px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  background-blend-mode: soft-light !important;
+}
+
+/* 暗色：不铺纹理，只有一层极淡的上下明暗过渡，避免整屏死平 */
+body[data-md-color-scheme="slate"],
+body[data-md-color-scheme="slate"] .md-content {
+  background-image: none !important;
+}
+
+/* ==========================================================================
+   2026-11-24 第十二轮：纹理换成真正的双向颗粒
+   soft-light 在接近纯白的底色上没有作用空间（base≈0.99 时公式里那一项趋近 0），
+   实测 std = 0。改用一张自己生成的 RGBA 颗粒图：
+   每个像素随机是黑或白，alpha 0–34 随机，叠上去就是有暗有亮的细颗粒。
+   ========================================================================== */
+
+body,
+.md-content {
+  background-image: url("../assets/textures/grain.png") !important;
+  background-size: 160px 160px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  background-blend-mode: normal !important;
+}
+
+body[data-md-color-scheme="slate"],
+body[data-md-color-scheme="slate"] .md-content {
+  background-image: none !important;
+}
+
+/* ==========================================================================
+   2026-11-24 第十三轮：纸纹换成现成素材
+   自己生成的颗粒不管怎么调都是「噪」，不是「纸」。改用 Transparent Textures
+   的两张透明 PNG（CC BY 3.0，署名写在 docs/about.md）：
+   paper.png 铺正文（带 26% alpha 的灰纸纹，叠上去是纸的底色不匀），
+   natural-paper.png 铺桌面（近白、只有零星纤维点，压住纯色的死板）。
+   暗色仍然不铺。
+   ========================================================================== */
+
+body {
+  background-image: url("../assets/textures/natural-paper.png") !important;
+  background-size: 523px 384px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  background-blend-mode: normal !important;
+}
+
+.md-content {
+  background-image: url("../assets/textures/paper.png") !important;
+  background-size: 500px 593px !important;
+  background-position: 0 0 !important;
+  background-repeat: repeat !important;
+  background-blend-mode: normal !important;
+}
+
+body[data-md-color-scheme="slate"],
+body[data-md-color-scheme="slate"] .md-content {
+  background-image: none !important;
+}
+
+/* ==========================================================================
+   2026-11-24 第十五轮：纹理只铺纸面、表格居中
+   ① 纹理是「纸」的材质，桌面（body）不该有 —— 回到纯色。
+   ② 表格按内容宽度收之后是左对齐的，改回居中。
+   ========================================================================== */
+
+body,
+body[data-md-color-scheme="slate"] {
+  background-image: none !important;
+}
+
+.md-typeset .md-typeset__table {
+  display: table;
+  width: auto;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.md-typeset table:not([class]) {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   2026-11-24 第十六轮：背景点阵、纸面留白、侧栏下移、目录标题压实
+   ① 纹理回到「背景」：点阵铺在页面上（侧栏、页面底），正文纸面保持干净。
+   ② 两侧栏离顶栏 36px，不再贴在一起。
+   ③ 「目录」标题的背景被第六轮的 `background: none !important` 干掉了，
+      这里单独压回去，否则下面条目滚上来会从字缝里透出来。
+   ========================================================================== */
+
+/* ==========================================================================
+   2026-11-24 第十九轮：字母回到斜排，纸面半透明让底纹透出来
+   ① 字母改用 body::before 固定层 + rotate(-14deg)：background 本身不能
+      旋转，之前为了平铺方便改成水平排，和给主人看的对比稿不是一回事。
+   ② 纸面改成 93% 不透明，背景的字母能透上来一点点，不再是「右边被一刀
+      切掉」的观感。
+   ========================================================================== */
+
+body::before {
+  content: "";
+  display: block !important;
+  position: fixed;
+  inset: -45%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background-image: url("../assets/textures/letter.svg?v=20261124b");
+  background-size: 260px 120px;
+  background-repeat: repeat;
+  background-position: 0 0;
+  transform: rotate(-14deg);
+}
+
+body[data-md-color-scheme="slate"]::before {
+  background-image: url("../assets/textures/letter-dark.svg?v=20261124b");
+}
+
+body {
+  background-color: var(--sw-desk) !important;
+  background-image: none !important;
+}
+
+body .md-content {
+  background-color: rgba(252, 252, 251, .93) !important;
+  background-image: none !important;
+  position: relative;
+  z-index: 1;
+}
+
+body[data-md-color-scheme="slate"] .md-content {
+  background-color: rgba(11, 11, 11, .93) !important;
+}
+
+/* 正文框与页脚之间留出跟顶部一样的间隙（顶部来自 .md-main__inner 的 margin-top: 1.5rem） */
+.md-main__inner {
+  margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   2026-11-24 第二十轮：左右侧栏统一
+   右栏之前单独调成灰色、字号 .72rem，跟左栏对不上。现在两边同字号、同行高、
+   同颜色，只保留右栏的层级缩进。
+   ========================================================================== */
+
+.md-sidebar--primary .md-nav__link,
+.md-sidebar--secondary .md-nav__link {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  padding: .34rem 0 !important;
+  color: var(--sw-ink) !important;
+}
+
+.md-sidebar--secondary .md-nav__link:hover,
+.md-sidebar--secondary .md-nav__link--active {
+  color: var(--sw-ink) !important;
+}
+
+/* 右栏原来的灰色与行高规则作废 */
+.md-sidebar--secondary .md-nav {
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   2026-11-24 第二十一轮：回顶按钮玻璃化
+   玻璃配方与顶栏同一套（半透明 + saturate/blur），形状收成方角，
+   按下时整体回缩、箭头往上跳一格，松手弹回。
+   ========================================================================== */
+
+.md-top {
+  background: rgba(252, 252, 251, .55) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border: 1px solid rgba(0, 0, 0, .1) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  color: var(--sw-ink) !important;
+  font-family: var(--sw-sans) !important;
+  font-size: 12px !important;
+  letter-spacing: .08em;
+  transition: background .2s ease, border-color .2s ease,
+              transform .22s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+body[data-md-color-scheme="slate"] .md-top {
+  background: rgba(18, 18, 18, .55) !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+
+.md-top:hover {
+  background: rgba(252, 252, 251, .82) !important;
+  border-color: rgba(0, 0, 0, .26) !important;
+}
+
+body[data-md-color-scheme="slate"] .md-top:hover {
+  background: rgba(32, 32, 32, .78) !important;
+  border-color: rgba(255, 255, 255, .3) !important;
+}
+
+/* 按下：整体收紧，箭头往上让一格，松手弹回 */
+.md-top:active {
+  transform: scale(.94);
+  transition-duration: .08s;
+}
+
+.md-top svg,
+.md-top .md-icon,
+.md-top > .md-top__label::before {
+  transition: transform .24s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.md-top:active svg,
+.md-top:active .md-icon {
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   2026-11-24 第二十二轮：侧栏裁切、TOC 公式、回顶动效
+   ① 左栏的 .md-nav__container 有 margin: 0 -6px，比滚动容器还宽，
+      被 overflow-x: auto 裁掉，文字左边缘和箭头都被切。取消负 margin。
+   ② 右栏 TOC 里的行内公式基线对不齐，统一垂直居中。
+   ③ 回顶改由 javascripts/backtop.js 接管显隐，动效换成淡入上移 + 箭头跳一次。
+   ========================================================================== */
+
+.md-sidebar--primary .md-nav__container {
+  margin: 0 !important;
+  padding: 0 6px !important;
+}
+
+.md-sidebar mjx-container {
+  vertical-align: middle !important;
+  font-size: 1em !important;
+}
+
+/* 公式颜色跟随所在文字：右栏目录里的 Kc / Kp / Kθ 之前是中灰，跟中文对不上 */
+.md-sidebar mjx-container,
+.md-typeset mjx-container {
+  color: inherit !important;
+}
+
+.md-sidebar mjx-container svg g,
+.md-sidebar mjx-container svg path,
+.md-typeset mjx-container svg g,
+.md-typeset mjx-container svg path {
+  fill: currentColor;
+}
+
+/* 目录里的公式确实不该出现：标题都是「第 (6) 题 <长公式>」这种，242px 宽的
+   侧栏放不下，SVG 会横向撑出去并压到相邻条目。标题本身已足够定位，直接隐藏。 */
+.md-sidebar mjx-container,
+.md-sidebar .arithmatex {
+  display: none !important;
+}
+
+/* 回顶：默认收起，.is-visible 才出现 */
+.md-top {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .3s ease, transform .34s cubic-bezier(.22, 1, .36, 1),
+              background .2s ease, border-color .2s ease;
+}
+
+.md-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* 点击：箭头向上飞出去再回来，只播一次 */
+.md-top.is-clicked svg {
+  animation: bw-top-jump .46s cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes bw-top-jump {
+  0%   { transform: translateY(0);    opacity: 1; }
+  38%  { transform: translateY(-9px); opacity: 0; }
+  52%  { transform: translateY(9px);  opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+.md-content {
+  background-image: none !important;
+  background-color: var(--sw-paper) !important;
+}
+
+/* 空的右侧栏（没有 TOC 的归档页、汇总页）只收掉内容，保留这一列的占位，
+   否则纸面会一路顶到浏览器右边，左右留白不对称 */
+.md-sidebar--secondary:not(:has(.md-nav__link)) .md-nav {
+  display: none;
+}
+
+.md-sidebar--primary,
+.md-sidebar--secondary {
+  padding-top: 36px;
+}
+
+.md-sidebar--secondary .md-nav__title {
+  background: var(--sw-desk) !important;
+}
+/* ==========================================================================
+   2026-11-24 第二十三轮 · 第一批：版面（审查清单 1 / 2 / 3 / 13）
+   ========================================================================== */
+
+/* 1. 上一页／下一页：页脚是通栏，导航按纸面宽度居中。
+   用 rem 算而不是写死 484px —— Material 在 ≥100em 把 root 放大到 22px，
+   侧栏 12.1rem 跟着变宽，写死像素会在宽屏重新压出纸面。 */
+@media screen and (min-width: 76.25em) {
+  .md-footer .site-pagenav {
+    padding-left: calc(13.6rem + 0.6rem);
+    padding-right: calc(12.1rem + 0.6rem);
+  }
+}
+
+/* 2. 正文行宽收到 690px 并居中。margin 必须 !important：
+   main.css 在桌面用 [dir=ltr] .md-sidebar--primary:not([hidden])~.md-content>.md-content__inner
+   把左右 margin 钉成 1.2rem，那条特异性 0,5,0 挡在前面。 */
+.md-content .md-content__inner { max-width: 690px; margin-inline: auto !important; }
+body:has(.home) .md-content__inner { max-width: none; }   /* 首页满幅排版，豁免 */
+
+/* 3. 1220 断点：窄屏也收成同宽的正文列，跨断点时行宽不再掉 27%。
+   用 content-box 让 690px 是文字宽度，两边各加 24px 内边距。 */
+@media screen and (max-width: 76.24em) {
+  .md-content__inner {
+    max-width: 690px;
+    margin-inline: auto;
+    padding-inline: 24px;
+    box-sizing: content-box;
+  }
+  /* 13. 窄屏纸面贴顶栏，去掉桌面留下的 30px 缝 */
+  .md-main__inner { margin-top: 0; }
+}
+
+/* ==========================================================================
+   2026-11-24 第二十三轮 · 第二批：表格、页签、字体（审查清单 4 / 5 / 7 / 10 / 11）
+   ========================================================================== */
+
+/* 4. 表格底色回到纸面：浅色下原来是纯白 #fff，暗色下 #020202 比纸面 #0b0b0b 还黑。
+   隔行底纹是 rgba(18,18,18,.045) 半透明，叠在纸上正好。 */
+.md-typeset table:not([class]) { background-color: transparent; }
+
+/* 5. 当前页签的黑线原来落在 45–48（.md-tabs 59 高、.md-tabs__list 48），悬空 11px。
+   撑满后 3px 线压到页签栏底部。.md-tabs 自己的 1px border-bottom 去掉，
+   否则 item 永远比 tabs 少 1px；页头 .md-header 的底边线还在，视觉不变。 */
+@media screen and (min-width: 76.25em) {
+  .md-tabs__list, .md-tabs__item, .md-tabs__link { height: 100%; }
+  .md-tabs { border-bottom: 0; }
+}
+
+/* 7. 表头 / 面包屑 / 图注原来排的是等宽字体栈，中文回退到系统字体；
+   改回自托管黑体，数字仍用等宽数位。 */
+.md-typeset table:not([class]) th,
+.md-path,
+.md-typeset figcaption {
+  font-family: var(--sw-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 10. 表内与提示框字号。清单写的 .85rem 是按 16px root 算的 13.6px；
+   本站桌面 root 是 20px，照抄会变成 17px（比正文 14px 还大），所以按目标值写 .68rem。 */
+.md-typeset table:not([class]) td,
+.md-typeset .admonition { font-size: .68rem; }
+.md-typeset td code, .md-typeset th code { font-size: max(.88em, 11.5px); }
+
+/* 11. 侧栏总标题 --sw-mute 对比度 4.46 → 4.73（#6b6b65 / #f1f1ed）。暗色不动。 */
+body { --sw-mute: #6b6b65; }
+
+/* ==========================================================================
+   2026-11-24 第二十三轮 · 第三批：首页与侧栏（审查清单 8 / 9）
+   ========================================================================== */
+
+/* 8. 首页统一 56px gutter：卡片文字原来 26px、最近更新 83.3px。
+   两条 margin-left 要压过 main.css 的 [dir=ltr] .md-typeset ul / ul li ——
+   那条写 margin-left: .625em / 1.25em，特异性 0,2,1 与 0,2,2，比 .home .home-ledger 高。 */
+.home .home-row { padding-inline: 56px; }
+.md-typeset .home .home-ledger { margin-left: 0; }
+.md-typeset .home .home-ledger li { margin-left: 0; margin-right: 0; }
+
+/* 9. 左栏整行悬停：链接盒子原来 18–238（侧栏 0–242）。
+   让开侧栏的 14px 左内边距和 Material 给 .md-sidebar__inner 的右内边距，盒子变成 0–242；
+   文字用 18px 左内边距放回原位，箭头用 4px 右内边距放回 238。
+   链接 padding 必须 !important —— 本文件前面的
+   .md-sidebar--primary .md-nav__link { padding: .34rem 0 !important } 会盖掉它。 */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary { padding-left: 0; }
+  .md-sidebar--primary .md-sidebar__inner { padding-right: 0; }
+  .md-sidebar--primary .md-nav[data-md-level="0"]::before { margin-left: 18px; }
+  .md-sidebar--primary .md-nav__list > .md-nav__item > .md-nav__link {
+    margin-inline: 0;
+    padding-inline: 18px 32px !important;
+  }
+  .md-sidebar--primary a.md-nav__link--active {
+    padding-left: 18px !important;
+    padding-right: 32px !important;
+  }
+}
+
+/* ==========================================================================
+   2026-11-24 第二十四轮：在 12 条修复之上，按主人要求调整
+   ① 正文行宽恢复（撤掉 690px 上限）
+   ② 「答案」标签两边都要反色
+   ③ 顶栏主题切换与搜索按钮放大到 44px
+   ④ 左栏加宽到 13.6rem，箭头不再贴分界线
+   ========================================================================== */
+
+.md-content .md-content__inner { max-width: none !important; }
+
+@media screen and (max-width: 76.24em) {
+  .md-content__inner { max-width: none !important; }
+}
+
+.md-typeset .chip-answer {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+}
+body[data-md-color-scheme="slate"] .md-typeset .chip-answer {
+  background-color: #f2f2f2 !important;
+  color: #0b0b0b !important;
+}
+
+.md-header__button.md-icon {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px;
+  padding: 0 !important;
+}
+
+.md-search__button {
+  width: 44px !important;
+  height: 44px !important;
+}
+.md-search__button::before {
+  left: 12px;
+  top: 12px;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    width: 13.6rem;
+    padding-right: 14px;
+  }
+}
+
+/* 2026-11-24 第二十五轮：按钮放大后顶栏挤爆
+   .md-header__inner 是 flex:1 但被 tabs 的 62rem 上限挤到 200px，
+   里面的按钮溢出到 tabs 上重叠。给左侧留够宽度，同时把页签收紧一点。 */
+@media screen and (min-width: 76.25em) {
+  /* 2026-11-26：让页签往左长。
+     左侧一直占着 606px，其中 230px 是空的 .md-header__source（站点没有仓库
+     链接，那个 div 是空的），标题又写死 180px。页签只剩 834px，十个标签放
+     不下就冒出横向滚动条。把左边收到内容宽（约 348px），页签能拿到 1092px。 */
+  .md-header__source { display: none !important; }
+
+  .md-header__inner {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+  .md-header__title {
+    width: auto;
+    flex: 0 1 auto;
+  }
+  .md-tabs {
+    flex: 1 1 auto;
+    max-width: none;
+    min-width: 0;
+  }
+  .md-tabs__link {
+    font-size: 12.5px;
+    padding: 0 .44rem;
+  }
+
+  /* 2026-11-26：调色板和搜索挪到顶栏最右。
+     .md-header__inner 是个包着「徽标 + 标题 + 两个按钮」的 nav，光靠 order
+     排不出去。给它 display: contents，里面的元素就直接成为 .md-header 的
+     flex 项，再按 order 排：徽标 0、标题 1、页签 2、调色板 3、搜索 4。 */
+  .md-header__inner { display: contents; }
+
+  .md-header__button.md-logo {
+    order: 0;
+    margin-left: 12px;
+  }
+  .md-header__title {
+    order: 1;
+    padding-left: 8px;
+    /* 早先给标题钉了 min-width: 9rem(180px)，其实「站名」只要 45px。
+       这条不放掉，左边就白占 120px，页签右边的图标又要吃 124px，1366 下就挤了。
+       flex 必须是 0 0 auto：允许收缩的话页签一挤，标题会被压成 0，「站名」
+       直接消失。 */
+    min-width: 0;
+    flex: 0 0 auto;
+    /* 不能只写 width: auto —— 标题里那层 .md-ellipsis 是 width:100%，
+       父级没有确定宽度时就塌成 0，「站名」会整个消失。给个刚好够三个字的宽。 */
+    width: 4rem;
+  }
+  .md-tabs {
+    order: 2;
+  }
+  .md-header__option {
+    order: 3;
+    margin-left: 12px;
+  }
+  .md-search {
+    order: 4;
+    margin-right: 16px;
+  }
+}
+
+/* ==========================================================================
+   2026-11-24 第二十六轮：两侧栏标题统一
+   左栏的「站点目录」是 .md-nav[data-md-level="0"] 的伪元素，右栏是 .md-nav__title
+   真元素，两边各写各的，字号都停在 11px、颜色也是 --sw-mute 那一档灰。
+   统一到 12px、字距 .16em，颜色压深一档（不再用 muted）。
+   ========================================================================== */
+
+.md-sidebar--primary .md-nav[data-md-level="0"]::before,
+.md-sidebar--secondary .md-nav__title {
+  font-size: 12px !important;
+  letter-spacing: .16em !important;
+  font-weight: 400 !important;
+  color: #5a5a55 !important;
+}
+
+body[data-md-color-scheme="slate"] .md-sidebar--primary .md-nav[data-md-level="0"]::before,
+body[data-md-color-scheme="slate"] .md-sidebar--secondary .md-nav__title {
+  color: #9a9892 !important;
+}
+
+/* ==========================================================================
+   2026-11-24 第二十七轮：正文恢复左右页边距
+   取消 690px 上限后，.md-content__inner 撑满纸面，而它本身的左右 padding 是 0
+   （原来那点留白是 max-width + margin auto 挤出来的），于是正文直接贴纸边。
+   这里显式补回内边距。
+   ========================================================================== */
+
+.md-content .md-content__inner {
+  max-width: none !important;
+  padding-left: 1.8rem !important;
+  padding-right: 1.8rem !important;
+}
+
+@media screen and (max-width: 76.24em) {
+  .md-content .md-content__inner {
+    padding-left: 1.2rem !important;
+    padding-right: 1.2rem !important;
+  }
+}
+
+/* 2026-11-25：回顶按钮改回胶囊形，方角太硬 */
+.md-top {
+  border-radius: 999px !important;
+  padding: 0 18px !important;
+  min-height: 40px;
+  height: 40px;
+}
+
+/* ==========================================================================
+   2026-11-25 第二十三轮：回顶按钮改成读数签
+   前面两轮都错在同一个地方——它一直是一颗「浮在正文上的通用形状」，所以方角
+   和胶囊怎么换都别扭。这一轮换成社区里的「排版招牌」做法（TipsBlocks TB-2198
+   Swiss / Numeric Return）：按钮本身就是一个随滚动变化的读数，大号百分比是
+   主体，小字与细线箭头分列两角。方角、1px 线、纸色实底，跟全站线条语言一致。
+   位置不再靠 theme 的 margin-left:50% + translate(-50%) 那种居中 hack，
+   改由 backtop.js 量正文列右边缘算出 right，宽屏自动让开右侧栏。
+   ========================================================================== */
+
+.md-top {
+  /* 定位：left / bottom 由 JS 覆盖，这里只是没有 JS 时的兜底 */
+  left: 2rem !important;
+  right: auto !important;
+  bottom: 2rem !important;
+  margin: 0 !important;
+
+  /* 外形：96 的方签，直角与 1px 线 */
+  width: 96px !important;
+  height: 96px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  padding: 10px 11px 9px !important;
+  border: 1px solid rgba(0, 0, 0, .14) !important;
+  border-radius: 0 !important;
+  background: #fcfcfb !important;
+  color: #0a0a0a !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+
+  /* 排版：三段竖排，两端对齐拉开 */
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 0 !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  text-align: left !important;
+  overflow: visible !important;
+  z-index: 4;
+}
+
+/* Material 自带的小圆箭头图标撤掉，换成 front 里的细线箭头 */
+.md-top > svg { display: none !important; }
+
+.md-top__kicker {
+  display: block;
+  font-family: var(--sw-sans, sans-serif) !important;
+  font-size: 8px !important;
+  letter-spacing: .32em;
+  line-height: 1;
+  color: rgba(0, 0, 0, .5);
+}
+
+.md-top__num {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--sw-sans, sans-serif) !important;
+  font-size: 33px !important;
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: #0a0a0a;
+  margin: -1px 0 0;
+}
+
+.md-top__num b { font-weight: 400; }
+
+.md-top__num i {
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: rgba(0, 0, 0, .45);
+  margin-left: 1px;
+}
+
+.md-top__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-family: var(--sw-sans, sans-serif) !important;
+  font-size: 8px !important;
+  letter-spacing: .24em;
+  line-height: 1;
+  color: rgba(0, 0, 0, .5);
+}
+
+.md-top__foot svg {
+  display: block !important;
+  width: 13px !important;
+  height: 13px !important;
+  vertical-align: 0 !important;
+  transition: transform .26s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* 悬停：边线加深，箭头往上让一格 */
+.md-top:hover {
+  background: #fcfcfb !important;
+  border-color: rgba(0, 0, 0, .34) !important;
+}
+
+.md-top:hover .md-top__foot svg { transform: translateY(-3px); }
+
+/* 暗色：纸黑底、白字，灰阶比浅色更亮一档 */
+body[data-md-color-scheme="slate"] .md-top {
+  background: #0a0a0a !important;
+  border-color: rgba(255, 255, 255, .2) !important;
+  color: #f2f2f2 !important;
+}
+
+body[data-md-color-scheme="slate"] .md-top:hover {
+  background: #0a0a0a !important;
+  border-color: rgba(255, 255, 255, .4) !important;
+}
+
+body[data-md-color-scheme="slate"] .md-top__num { color: #f2f2f2; }
+body[data-md-color-scheme="slate"] .md-top__num i { color: rgba(255, 255, 255, .45); }
+body[data-md-color-scheme="slate"] .md-top__kicker,
+body[data-md-color-scheme="slate"] .md-top__foot { color: rgba(255, 255, 255, .5); }
+
+/* 窄屏：边长与字号一起缩，仍保持方签比例 */
+@media screen and (max-width: 76.24em) {
+  .md-top {
+    width: 78px !important;
+    height: 78px !important;
+    padding: 8px 9px 7px !important;
+  }
+  .md-top__num { font-size: 26px !important; }
+  .md-top__num i { font-size: 11px; }
+}
+
+/* 打印时回顶本来就要藏起来，沿用上面的 print 规则 */
+@media (prefers-reduced-motion: reduce) {
+  .md-top,
+  .md-top__foot svg { transition-duration: .01ms !important; }
+  .md-top.is-clicked svg { animation: none !important; }
+}
+
+/* 读数签：主题在 :focus 上也套了强调色（背景变实、字变白），点一下就会闪，
+   这里把聚焦态收回纸色；另外补一条看得见的键盘焦点环，鼠标点击不触发。 */
+.md-top:focus {
+  background: #fcfcfb !important;
+  border-color: rgba(0, 0, 0, .34) !important;
+  color: #0a0a0a !important;
+}
+
+body[data-md-color-scheme="slate"] .md-top:focus {
+  background: #0a0a0a !important;
+  border-color: rgba(255, 255, 255, .4) !important;
+  color: #f2f2f2 !important;
+}
+
+.md-top:focus-visible {
+  outline: 1px solid rgba(0, 0, 0, .55) !important;
+  outline-offset: 3px;
+}
+
+body[data-md-color-scheme="slate"] .md-top:focus-visible {
+  outline-color: rgba(255, 255, 255, .6) !important;
+}
+
+/* ==========================================================================
+   2026-11-25 第二十七轮：头部图标归位、纸面两边有线、回到底部
+   ① 调色板按钮里的 <svg> 贴在 44px 方框的左上角：后面几轮为了把按钮放大到
+      44px 把手内边距清零了，图标就没了居中。搜索按钮的放大镜是
+      ::before 定位在 left/top 12px，所以两个图标一个居中一个贴角。
+   ② 正文纸面只剩右边缘一条线，见上面 border-left 那处注释。
+   ③ 回到底部：跟读数签同一套外观，做成签下面的一条窄条。
+   ========================================================================== */
+
+/* ① 调色板图标居中，位置与搜索按钮的放大镜对齐。
+   不能给 label 加 display: flex !important —— 选项里浅色 / 深色两枚 label 都在
+   DOM 里，非当前配色的那枚靠 display: none 藏起来，!important 会把它一起点亮，
+   头部一口气被挤宽 52px。改成绝对定位居中，不碰 display。 */
+.md-header__option > label.md-header__button {
+  position: relative;
+}
+
+.md-header__option > label.md-header__button svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* ③ 回到底部 */
+.md-bottom {
+  position: fixed;
+  left: 2rem;
+  bottom: 2rem;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 96px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, .14);
+  border-radius: 0;
+  background: #fcfcfb;
+  color: #0a0a0a;
+  box-shadow: none;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .3s ease, transform .34s cubic-bezier(.22, 1, .36, 1),
+              border-color .2s ease, background .2s ease;
+}
+
+.md-bottom.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.md-bottom svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  transition: transform .26s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.md-bottom:hover {
+  border-color: rgba(0, 0, 0, .34);
+}
+
+.md-bottom:hover svg { transform: translateY(3px); }
+
+.md-bottom:focus-visible {
+  outline: 1px solid rgba(0, 0, 0, .55) !important;
+  outline-offset: 3px;
+}
+
+body[data-md-color-scheme="slate"] .md-bottom {
+  background: #0a0a0a;
+  border-color: rgba(255, 255, 255, .2);
+  color: #f2f2f2;
+}
+
+body[data-md-color-scheme="slate"] .md-bottom:hover {
+  border-color: rgba(255, 255, 255, .4);
+}
+
+body[data-md-color-scheme="slate"] .md-bottom:focus-visible {
+  outline-color: rgba(255, 255, 255, .6) !important;
+}
+
+@media screen and (max-width: 76.24em) {
+  .md-bottom {
+    width: 78px;
+    height: 34px;
+  }
+  .md-bottom svg { width: 13px; height: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-bottom,
+  .md-bottom svg { transition-duration: .01ms !important; }
+}
+
+/* ==========================================================================
+   2026-11-25 第二十八轮：左下角剩余字数读数
+   正文里还没滚到视野中的字数，跟着滚动实时往下掉。数字是一列 0–9 的竖条，
+   靠 translateY 滚到目标位。位置对齐正文列左边缘，跟右下那组对称。
+   ========================================================================== */
+
+/* 2026-11-25：不再是一个带框的签，就是一行字，贴整个页面的左下角 */
+.charcount {
+  position: fixed;
+  left: 2rem;
+  bottom: 2rem;
+  z-index: 4;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--sw-ink);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .34s cubic-bezier(.22, 1, .36, 1);
+}
+
+.charcount.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.charcount__label,
+.charcount__unit {
+  font-family: var(--sw-sans, sans-serif);
+  font-size: 8px;
+  letter-spacing: .3em;
+  line-height: 1;
+  color: rgba(0, 0, 0, .5);
+}
+
+.charcount__unit {
+  letter-spacing: .1em;
+  margin-top: 1px;
+}
+
+.charcount__num {
+  display: flex;
+  font-family: var(--sw-sans, sans-serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-slot {
+  position: relative;
+  display: inline-block;
+  width: .58em;
+  height: 1em;
+  overflow: hidden;
+}
+
+.cc-strip {
+  display: block;
+  transform: translateY(calc(var(--d, 0) * -1em));
+  transition: transform .42s cubic-bezier(.2, .75, .25, 1);
+  will-change: transform;
+}
+
+.cc-strip > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+
+/* 前导零不显示，数字位数变化时不会突然变长 */
+.cc-slot.is-empty { opacity: 0; }
+
+body[data-md-color-scheme="slate"] .charcount {
+  color: #f2f2f2;
+}
+
+body[data-md-color-scheme="slate"] .charcount__label,
+body[data-md-color-scheme="slate"] .charcount__unit {
+  color: rgba(255, 255, 255, .5);
+}
+
+@media screen and (max-width: 76.24em) {
+  .charcount { gap: 7px; }
+  .charcount__num { font-size: 18px; }
+
+  /* 窄屏没有侧栏空地，纯文字会直接压在正文上，给一层纸色底（不加框） */
+  /* 窄屏也不再给底色：三处统一无框，才是一套语法 */
+  .charcount {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charcount,
+  .cc-strip { transition-duration: .01ms !important; }
+}
+
+/* ==========================================================================
+   2026-11-25 第三十四轮：左下角一组控件统一成一套排版
+   之前是「两个带框的方盒 + 一行无框的字」，三种语法混在一起。现在全部去掉
+   边框和底色，用同一套字号字距排成两行：
+
+       进度 71%  ↑ ↓
+       剩余 1726 字
+
+   标签 8px/.32em，数字 22px 等宽，单位 8px，箭头 13px 细线。
+   ========================================================================== */
+
+.md-top {
+  position: fixed !important;
+  left: 2rem !important;
+  right: auto !important;
+  bottom: 2rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: var(--sw-ink) !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .34s cubic-bezier(.22, 1, .36, 1) !important;
+}
+
+.md-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* 两行标签同宽，下面的数字才会对成一列 */
+.md-top__kicker,
+.charcount__label {
+  display: inline-block;
+  min-width: 34px;
+}
+
+.md-top__kicker {
+  font-family: var(--sw-sans, sans-serif) !important;
+  font-size: 8px !important;
+  letter-spacing: .32em;
+  line-height: 1;
+  color: rgba(0, 0, 0, .5);
+}
+
+.md-top__num {
+  font-family: var(--sw-sans, sans-serif) !important;
+  font-size: 22px !important;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  color: #0a0a0a;
+}
+
+.md-top__num b { font-weight: 400; }
+
+.md-top__num i {
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(0, 0, 0, .45);
+  margin-left: 1px;
+}
+
+/* 必须写到 .md-top > svg 的权重：第 23 轮那条 .md-top > svg{display:none!important}
+   是用来藏主题自带图标的，把新箭头也一起藏了。 */
+.md-top > svg.md-top__arrow,
+.md-top__arrow {
+  display: block !important;
+  width: 13px !important;
+  height: 13px !important;
+  vertical-align: 0 !important;
+  align-self: center;
+  transition: transform .26s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.md-top:hover .md-top__arrow { transform: translateY(-3px); }
+
+.md-top:focus-visible {
+  outline: 1px solid rgba(0, 0, 0, .55) !important;
+  outline-offset: 4px;
+}
+
+/* 回底：同一个字级的一个箭头，不再是一整条带框的条 */
+.md-bottom {
+  position: fixed;
+  left: 2rem;
+  bottom: 2rem;
+  z-index: 4;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--sw-ink);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .34s cubic-bezier(.22, 1, .36, 1);
+}
+
+.md-bottom.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.md-bottom svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+  transition: transform .26s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.md-bottom:hover svg { transform: translateY(3px); }
+
+.md-bottom:focus-visible {
+  outline: 1px solid rgba(0, 0, 0, .55) !important;
+  outline-offset: 4px;
+}
+
+/* 暗色：三处一起换。这里必须写到同样的选择器权重——第 23 轮那条
+   body[data-md-color-scheme="slate"] .md-top{background:#0a0a0a!important}
+   权重比裸 .md-top 高，不清掉的话底色会留下来。 */
+body[data-md-color-scheme="slate"] .md-top,
+body[data-md-color-scheme="slate"] .md-bottom {
+  color: #f2f2f2 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body[data-md-color-scheme="slate"] .md-top__num { color: #f2f2f2; }
+body[data-md-color-scheme="slate"] .md-top__num i { color: rgba(255, 255, 255, .45); }
+body[data-md-color-scheme="slate"] .md-top__kicker { color: rgba(255, 255, 255, .5); }
+body[data-md-color-scheme="slate"] .md-top:focus-visible,
+body[data-md-color-scheme="slate"] .md-bottom:focus-visible { outline-color: rgba(255, 255, 255, .6) !important; }
+
+/* 剩余字数：数字与进度同字级，去掉窄屏那层纸色底 */
+.charcount__num { font-size: 22px !important; }
+@media screen and (max-width: 76.24em) {
+  .md-top__num, .charcount__num { font-size: 19px !important; }
+  .md-top__kicker, .charcount__label, .charcount__unit { font-size: 7.5px !important; }
+}
+
+/* ==========================================================================
+   2026-11-25 第三十五轮：左下角改成四列网格
+       进度   55  %   ↑
+       剩余 2584  字   ↓
+   标签左对齐、数值右对齐、单位一列、箭头一列。这样两行的数值才对得住，
+   箭头也竖着叠成一列。旧的 .md-top / .md-bottom / .charcount 已不再生成，
+   规则留着不影响。
+   ========================================================================== */
+
+.md-corner {
+  position: fixed;
+  left: 2rem;
+  bottom: 2rem;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto 58px 13px 22px;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 7px;
+  font-family: var(--sw-sans, sans-serif);
+  color: var(--sw-ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .34s cubic-bezier(.22, 1, .36, 1);
+}
+
+.md-corner.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.cc-lbl {
+  font-size: 8px;
+  letter-spacing: .32em;
+  line-height: 1;
+  color: rgba(0, 0, 0, .5);
+}
+
+.cc-num {
+  justify-self: end;
+  display: flex;
+  align-items: baseline;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  color: #0a0a0a;
+}
+
+.cc-num b { font-weight: 400; }
+
+.cc-unit {
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(0, 0, 0, .45);
+}
+
+.cc-arrow {
+  justify-self: center;
+  align-self: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: .85;
+  transition: transform .26s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
+}
+
+.cc-arrow svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+
+.cc-up:hover { transform: translateY(-2px); }
+.cc-down:hover { transform: translateY(2px); }
+
+.cc-arrow:focus-visible {
+  outline: 1px solid rgba(0, 0, 0, .55) !important;
+  outline-offset: 2px;
+}
+
+/* 已经在底部就不用给「回到底部」了 */
+.cc-down.is-off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 滚动的数字：一列 0–9，靠 translateY 滚到目标位 */
+.cc-slot {
+  position: relative;
+  display: inline-block;
+  width: .58em;
+  height: 1em;
+  overflow: hidden;
+}
+
+.cc-strip {
+  display: block;
+  transform: translateY(calc(var(--d, 0) * -1em));
+  transition: transform .42s cubic-bezier(.2, .75, .25, 1);
+  will-change: transform;
+}
+
+.cc-strip > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+
+.cc-slot.is-empty { opacity: 0; }
+
+body[data-md-color-scheme="slate"] .md-corner { color: #f2f2f2; }
+body[data-md-color-scheme="slate"] .cc-num { color: #f2f2f2; }
+body[data-md-color-scheme="slate"] .cc-lbl { color: rgba(255, 255, 255, .5); }
+body[data-md-color-scheme="slate"] .cc-unit { color: rgba(255, 255, 255, .45); }
+body[data-md-color-scheme="slate"] .cc-arrow:focus-visible { outline-color: rgba(255, 255, 255, .6) !important; }
+
+@media screen and (max-width: 76.24em) {
+  .md-corner {
+    grid-template-columns: auto 46px 11px 20px;
+    column-gap: 6px;
+    row-gap: 5px;
+  }
+  .cc-num { font-size: 18px; }
+  .cc-lbl { font-size: 7.5px; }
+  .cc-unit { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-corner, .cc-arrow, .cc-strip { transition-duration: .01ms !important; }
+}
+
+/* 窄屏没有空地，这一组得有一层底才不糊在正文上（不加框） */
+@media screen and (max-width: 76.24em) {
+  .md-corner {
+    padding: 5px 10px 6px 8px;
+    background: #fcfcfb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  }
+  body[data-md-color-scheme="slate"] .md-corner {
+    background: #0b0b0b;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+  }
+}
+
+/* ==========================================================================
+   2026-11-25 第三十七轮：首页卡片补位
+   原来的做法是「gap:1px + 栅格底色 = 细线」，于是没被卡片占满的格子会露出
+   底色，看起来就是一块灰色的空位（现在最后一行只有 4 栏的「文件下载」，
+   右边 8 栏空着）。
+
+   两处改：
+   ① 栅格底色改成纸色，细线改由每张卡片自己的 1px 投影画——相邻两张的投影
+      在 1px 的缝里正好接成一条线，空位则露出纸色，不再有灰块。
+   ② 最后一张卡片用 grid-column-end: -1 吃掉行尾剩下的栏位，行不留缺口。
+   ========================================================================== */
+
+.home .home-index {
+  background: var(--sw-paper);
+}
+
+.home .home-row {
+  box-shadow: 0 0 0 1px var(--sw-rule);
+}
+
+/* 最后一张不再整行铺开（那样中间一大片空），空位交给栅格底下的斜线网。
+   卡片本身是不透明的纸色，所以斜线只会从没有卡片的格子里透出来。 */
+/* 2026-11-25：斜线网从栅格底色挪到逐个缺口方块上（见 javascripts/home-gaps.js），
+   否则相邻两行的空位会连成一大片跨行的斜线。 */
+.home .home-index {
+  position: relative;
+  background-color: transparent;
+}
+
+.home-gap {
+  position: absolute;
+  pointer-events: none;
+  background-color: rgba(252, 252, 251, .93);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    rgba(0, 0, 0, .075) 5px 6px
+  );
+  box-shadow: 0 0 0 1px var(--sw-rule);
+}
+
+body[data-md-color-scheme="slate"] .home-gap {
+  background-color: var(--sw-paper);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    rgba(255, 255, 255, .05) 5px 6px
+  );
+}
+
+/* ==========================================================================
+   2026-11-25 第四十轮：首页整行错位
+   原来每行都从第 1 栏起、到第 12 栏止，四行边界是四条直线，太像表格。
+   现在逐行给起始栏位，让左边界在 1 / 2 / 1 / 3 / 1 之间跳，右边界也因为
+   总宽不足 12 而参差；空出来的栏位由底下的斜线网显示。
+
+       行1  1─────5 | 6──────────12        分栏 6
+       行2   2──4 | 5───8 | 9────12        分栏 5 9
+       行3  1──────6 | 7────11             分栏 7
+       行4   2───5 | 6────10               分栏 6
+       行5  1────4 | 5────9                分栏 5
+
+   相邻两行的分栏位置互不重合，所以竖线在这个格局里天然接不上。
+
+   只在 >1100px 生效，窄屏仍是原来的 6 栏 / 满幅。
+   ========================================================================== */
+
+@media screen and (min-width: 1101px) {
+  .home .home-index > .home-row:nth-child(1) { grid-column: 1 / span 5; }
+  .home .home-index > .home-row:nth-child(2) { grid-column: 6 / span 7; }
+
+  /* 第 2 行：2–4 / 5–8 / 9–12，分栏落在第 5、9 栏，跟第一行的第 6 栏错开 */
+  .home .home-index > .home-row:nth-child(3) { grid-column: 2 / span 3; }
+  .home .home-index > .home-row:nth-child(4) { grid-column: 5 / span 4; }
+  .home .home-index > .home-row:nth-child(5) { grid-column: 9 / span 4; }
+
+  .home .home-index > .home-row:nth-child(6) { grid-column: 1 / span 6; }
+  .home .home-index > .home-row:nth-child(7) { grid-column: 7 / span 5; }
+
+  /* 8–11 号：同样错开，且保证与上一行的分栏位置不重合 */
+  .home .home-index > .home-row:nth-child(8) { grid-column: 2 / span 4; }
+  .home .home-index > .home-row:nth-child(9) { grid-column: 6 / span 5; }
+
+  .home .home-index > .home-row:nth-child(10) { grid-column: 1 / span 4; }
+  .home .home-index > .home-row:nth-child(11) { grid-column: 5 / span 5; }
+}
+
+/* ==========================================================================
+   2026-11-26：顶栏页签下方那条横向滚动条
+   .md-tabs 自身是 overflow-x: auto，页签一多就冒出滚动条；内层的
+   .md-tabs__list 早就写了 scrollbar-width: none，外层漏了。一起藏掉。
+   ========================================================================== */
+
+.md-tabs {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.md-tabs::-webkit-scrollbar {
+  display: none;
+  height: 0;
+}
+
+/* ==========================================================================
+   2026-11-26 第四十七轮：顶栏恒显站名，不再随滚动换成页面标题
+   Material 的顶栏标题是两段叠在一起：静止显示站点名，滚过正文大标题后切
+   成当前页标题。桌面端为了给页签腾地方，标题宽度锁在 4rem（80px，刚好放
+   下「站名」三字），切成文章标题（112px）就被 ellipsis 截成
+   「第 3 章 化…」。这里把第二段压成透明，顶栏固定显示站名。页面名在正文
+   大标题和右侧目录里都有，不必再挤进 80px 的身份条。
+   窄屏不锁宽度、也不会截断，保持主题原样（手机顶栏只有标题，换页名有用）。
+   ========================================================================== */
+@media screen and (min-width: 76.25em) {
+  .md-header__title .md-header__topic:nth-of-type(1) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .md-header__title .md-header__topic:nth-of-type(2) {
+    opacity: 0 !important;
+    transform: none !important;
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   2026-11-26 第五十轮：首页那枚标志改成会动的
+   报头是 54fr / 46fr 的两列 grid，h1 收到左列，标志放右列第 2 行。
+   标志不再是 CSS 背景图，改成页面脚本把 SVG 内联进来 —— 背景图里的 SVG
+   内部没法用 CSS 动画。内联之后只让箭头（.mk-arrow）沿法线方向循环起落，
+   纸层保持不动；箭头压在纸面上的那半截由 clip-path 自动裁回来，所以看起来
+   就是从纸面里升出去、再落回来。
+   脚本没跑起来时退回背景图，静态标志照常显示。
+   ========================================================================== */
+
+.home-mark { display: none; }
+
+@media screen and (min-width: 1100px) {
+  .md-typeset .home .home-title { grid-column: 1; }
+
+  .home-mark {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    align-self: start;
+    position: relative;
+    /* 187px 时跟 193px 的大字几乎等高，看着既不像同行也不像跨行的大图。
+       放到 300px、顶部再顶出去一截，关系才明确。
+       高度必须为 0：这块不参与行高，报头的高度仍由左边的 h1 决定，
+       下面的说明行、分割线、数字位全都留在原处。图形靠绝对定位溢出来。 */
+    width: clamp(160px, 20.8vw, 300px);
+    height: 0;
+    margin-top: clamp(-61px, -4.2vw, -18px);
+    /* SVG 视框里图形本身还留 7% 白边，贴到 justify-self: end 上离页边太近，
+       再退一段出来才有呼吸 */
+    margin-right: clamp(24px, 3vw, 44px);
+  }
+  /* 脚本没跑起来时的兜底，画在同一个位置 */
+  .home-mark:not(.is-ready)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    background: url("../assets/logo-light.svg?v=20261126y") center / contain no-repeat;
+  }
+  body[data-md-color-scheme="slate"] .home-mark:not(.is-ready)::before {
+    background-image: url("../assets/logo-dark.svg?v=20261126y");
+  }
+  body[data-md-color-scheme="slate"] .home-mark {
+    background-image: url("../assets/logo-dark.svg?v=20261126y");
+  }
+  .home-mark.is-ready { background: none; }
+
+  .home-mark__layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .home-mark__layer svg { display: block; width: 100%; height: 100%; }
+  .home-mark__layer.home-mark__dark { display: none; }
+  body[data-md-color-scheme="slate"] .home-mark__layer.home-mark__light { display: none; }
+  body[data-md-color-scheme="slate"] .home-mark__layer.home-mark__dark { display: block; }
+
+  /* 法线在屏幕上的方向是 (0.271, −0.963)，往反方向散开就是 (−0.271, 0.963)。
+     底下两张纸按各自的倍数错开，最上面那张不动 —— 箭头压在它上面，反白全靠
+     它的轮廓裁剪，它一动 clip 就不准了。
+     1 个单位 ≈ 9px（187px 显示时），所以 s1 张开约 8px、s2 约 4px。 */
+  @keyframes mk-spread-1 {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(-0.24px, 0.87px); }
+  }
+  @keyframes mk-spread-2 {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(-0.12px, 0.43px); }
+  }
+  .home-mark .mk-s1 { animation: mk-spread-1 4.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .home-mark .mk-s2 { animation: mk-spread-2 4.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+
+  /* 箭头跟着轻轻起落一点点，幅度压到尖端不会离开纸面太远 */
+  @keyframes mk-flight {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(0.14px, -0.48px); }
+  }
+  /* 黑的那截（纸面外）和白的那截（纸面内）是两个元素，动画必须同一个节奏，
+     否则两层会错开。白的那截外层带 clip-path、自己不动，挪多少就被裁多少。 */
+  .home-mark .mk-arrow,
+  .home-mark .mk-arrow-body {
+    animation: mk-flight 4.2s cubic-bezier(.45, 0, .55, 1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-mark .mk-arrow,
+  .home-mark .mk-arrow-body,
+  .home-mark .mk-s1,
+  .home-mark .mk-s2 { animation: none; }
+}
+
+/* ==========================================================================
+   2026-11-27 第六十三轮：顶栏加高后，里面其余元素同步放大
+   标志从 48 放到 56、顶栏从 57 抬到 73，标题、页签、两个图标按钮还是原来的
+   尺寸，看着像贴在一个大框里的小字。这一组按比例跟上：文字 +3px、按钮 +8px。
+   ========================================================================== */
+@media screen and (min-width: 76.25em) {
+  /* 顶栏抬到 73 以后，元素还按 48 的高度顶在上边，下面空出一截。
+     除页签外全部改成垂直居中；页签要 stretch，激活项那根黑条才贴着底边。 */
+  .md-header { align-items: center; }
+  .md-tabs { align-self: stretch; }
+
+  .md-header__title { font-size: 18px !important; }
+  .md-header__topic { font-size: 18px !important; }
+
+  .md-tabs__link { font-size: 13.5px; padding: 0 .5rem; }
+
+  .md-header__button.md-icon {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px;
+  }
+  .md-search__button {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  .md-search__button::before {
+    left: 16px;
+    top: 16px;
+  }
+}
+
+body[data-md-color-scheme="slate"] .home .home-row,
+body[data-md-color-scheme="slate"] .home .home-index {
+  background-color: transparent;
+}
+body[data-md-color-scheme="slate"] .home-gap {
+  background-color: rgba(10, 10, 10, .93);
+}
+
+/* ==========================================================================
+   2026-11-27 第六十四轮：首页纸面比文章页透一点，字母底纹才看得出
+   文章页两侧有 272px 宽的侧栏位置，那里是纯 body 背景，字母是 100% 的浓度；
+   首页没有侧栏，整个视口都被 93% 的纸面盖住，同样的 7% 透出就成了「首页更淡」。
+   把首页这一层放到 88%，纸面里透出的浓度跟文章页两侧的观感拉平。
+   ========================================================================== */
+
+/* ==========================================================================
+   2026-11-27 第六十六轮：首页报头让出纸色
+   报头区的纸色一撤，下面 body 那层 desk + 字母（100% 浓度）就直接露出来，
+   跟文章页两侧的侧栏一个浓度，不用再给纸面补一层。
+   卡片区自己恢复纸色，字母不上卡片。
+   ========================================================================== */
+body:has(.home) .md-content {
+  background-color: transparent !important;
+}
+
+body:has(.home) .home-index > .home-row,
+body:has(.home) .home-index,
+body:has(.home) .home-gap {
+  background-color: var(--sw-paper);
+}
+body:has(.home) .home-h2,
+
+body:has(.home) .home-ledger,
+
+body:has(.home) .home-foot {
+  background-color: transparent;
+}
