@@ -1,0 +1,57 @@
+name: Pages
+
+# 部署到 GitHub Pages。
+# 前置条件：仓库 Settings → Pages 里把 Source 选成 GitHub Actions。
+# 注意：Pages 对私有仓库需要付费计划，公开仓库免费。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        # rebuild.sh 只认仓库内的 .venv，先建虚拟环境再把它的 bin 放进 PATH，
+        # 这样后面的 rebuild.sh 和 check-pagenav 都直接用这个解释器。
+        run: |
+          python -m venv .venv
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Build site
+        shell: bash
+        run: ./rebuild.sh
+
+      - name: Check page navigation
+        run: python tools/check-pagenav.py
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
