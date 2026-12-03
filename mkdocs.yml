@@ -99,7 +99,7 @@ markdown_extensions:
 extra_css:
   - stylesheets/glightbox.min.css
   - stylesheets/extra.css
-  - stylesheets/swiss.css?v=20261126
+  - stylesheets/swiss.css?v=20261203
 
 extra_javascript:
   - javascripts/glightbox.min.js

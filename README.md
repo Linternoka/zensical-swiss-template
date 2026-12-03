@@ -58,4 +58,4 @@ tools/                页码导航、图标声明、导航校验、logo 生成
 | Mermaid / MathJax / GLightbox | 随仓 | 图表、公式、图片放大，全部自托管 |
 | Pillow | 可选 | 只有重跑 `tools/logo-gen.py` 生成位图图标时需要 |
 
-本仓自己的代码、样式、文案、图标按 MIT 发布，第三方组件与素材按各自许可使用，清单与版本号见 `LICENSE` 与 `NOTICE`。
+本仓自己的代码、样式、文案、图标按 MIT 发布，第三方组件与素材按各自许可使用，清单与版本号见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)；第三方许可原文在 `LICENSES/` 与 `docs/assets/fonts/OFL.txt`。

@@ -110,8 +110,7 @@ body:has(.home) .md-content__inner::after { display: none; }
   padding-bottom: 56px;
 }
 
-.home .home-masthead::before {
-  content: "PERSONAL ARCHIVE · 2026";
+.home .home-eyebrow {
   grid-column: 1 / -1;
   grid-row: 1;
   display: block;
@@ -120,7 +119,7 @@ body:has(.home) .md-content__inner::after { display: none; }
   font-weight: 400;
   letter-spacing: .26em;
   color: var(--sw-mute);
-  margin-bottom: 30px;
+  margin: 0 0 30px;
 }
 
 .md-typeset .home .home-title {

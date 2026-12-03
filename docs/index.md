@@ -1,10 +1,11 @@
 <div class="home">
 
 <div class="home-masthead">
+  <p class="home-eyebrow">瑞士栅格 · 2026</p>
   <h1 class="home-title">示例站</h1>
   <span class="home-mark" aria-hidden="true"></span>
   <p class="home-lead">纯黑白、瑞士式栅格的文档站模板。正文用衬线，界面用无衬线，深浅色各一套。</p>
-  <p class="home-meta"><span><b>3</b>组</span><span><b>9</b>页</span><span>更新于 2026-11-26</span></p>
+  <p class="home-meta"><span><b>3</b>组</span><span><b>9</b>页</span><span>更新于 2026-12-03</span></p>
 </div>
 
 <h2 class="home-h2">目录</h2>
@@ -48,6 +49,7 @@
 
 <h2 class="home-h2">最近更新</h2>
 <ol class="home-ledger">
+  <li><time>2026-12-03</time><span>眉标挪进正文可改，构建脚本补执行位，第三方许可补全文</span></li>
   <li><time>2026-11-26</time><span>整理成独立仓库，内容换成示例，删掉需要后端的功能</span></li>
   <li><time>2026-11-25</time><span>首页栅格改成逐格补位，斜线网不再跨行连成一片</span></li>
   <li><time>2026-11-24</time><span>换成自托管的中文衬线与无衬线子集，不再请求 Google Fonts</span></li>

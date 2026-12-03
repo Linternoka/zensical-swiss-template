@@ -26,6 +26,17 @@ OFL 全文见 `docs/assets/fonts/OFL.txt`。
 三个 JS / CSS 打包文件按上游发布版原样放入，未作修改，方便离线与不发外网请求；
 需要升级时从各自的 npm 包取新版，替换同名文件即可，数学与图表的版本差异由各自的加载脚本兜住。
 
+## 许可证全文
+
+打包文件取自上游的压缩产物，文件头里的版权声明在压缩时被去掉了，所以把三份许可原文单独放在仓里：
+
+| 文件 | 组件与权利人 |
+| --- | --- |
+| `LICENSES/mermaid-MIT.txt` | Mermaid，Copyright (c) 2014-2022 Knut Sveidqvist |
+| `LICENSES/glightbox-MIT.txt` | GLightbox，Copyright (c) 2018 Biati Digital |
+| `LICENSES/mathjax-Apache-2.0.txt` | MathJax，Apache License 2.0 |
+| `docs/assets/fonts/OFL.txt` | Noto Sans CJK SC / Noto Serif SC，SIL OFL 1.1 |
+
 ## 素材
 
 | 文件 | 来源 | 许可 |
