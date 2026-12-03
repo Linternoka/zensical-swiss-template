@@ -2307,6 +2307,22 @@ body[data-md-color-scheme="slate"] .cc-arrow:focus-visible { outline-color: rgba
 .home .home-index {
   position: relative;
   background-color: transparent;
+  /* 脚本没跑起来时的兜底：整片极淡斜线。卡片是不透明纸色，会把底纹盖住，
+     只有空位露出来；脚本跑起来后每格再叠一块更清楚的（见 .home-gap），
+     观感不变，但即使脚本没加载也不会是一片空白。 */
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    rgba(0, 0, 0, .045) 5px 6px
+  );
+}
+
+body[data-md-color-scheme="slate"] .home .home-index {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    rgba(255, 255, 255, .035) 5px 6px
+  );
 }
 
 .home-gap {

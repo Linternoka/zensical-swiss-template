@@ -83,7 +83,7 @@ python3 tools/logo-gen.py     # 需要 Pillow，只重生成位图时才装
 ```yaml
 extra_css:
   - stylesheets/extra.css?v=20261204
-  - stylesheets/swiss.css?v=20261204
+  - stylesheets/swiss.css?v=20261205
 extra_javascript:
   - javascripts/home-mark.js?v=20261203
 ```
