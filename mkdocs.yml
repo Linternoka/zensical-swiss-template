@@ -111,4 +111,4 @@ extra_javascript:
   - javascripts/charcount.js
   - javascripts/search.js
   - javascripts/home-gaps.js
-  - javascripts/home-mark.js?v=20261126
+  - javascripts/home-mark.js?v=20261203

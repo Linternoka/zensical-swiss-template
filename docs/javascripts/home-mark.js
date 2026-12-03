@@ -67,9 +67,11 @@
   }
 
   Promise.all([load('logo-light.svg'), load('logo-dark.svg')]).then(function (out) {
-    if (!out[0] && !out[1]) return;
-    if (out[0]) host.appendChild(layer(out[0], 'home-mark__light'));
-    if (out[1]) host.appendChild(layer(out[1], 'home-mark__dark'));
+    /* 两份都拿到才切到内联版。只成功一份时如果照样加 is-ready，静态兜底被关掉，
+       而当前配色要用的那份正好缺着，首页右侧就整块空了（深色下丢标志最常见）。 */
+    if (!out[0] || !out[1]) return;
+    host.appendChild(layer(out[0], 'home-mark__light'));
+    host.appendChild(layer(out[1], 'home-mark__dark'));
     host.classList.add('is-ready');
   });
 })();

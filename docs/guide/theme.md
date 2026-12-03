@@ -78,13 +78,13 @@ python3 tools/logo-gen.py     # 需要 Pillow，只重生成位图时才装
 
 ## 缓存串
 
-`mkdocs.yml` 里有两行带 `?v=20261126`：
+`mkdocs.yml` 里有两行带 `?v=`：
 
 ```yaml
 extra_css:
-  - stylesheets/swiss.css?v=20261126
+  - stylesheets/swiss.css?v=20261203
 extra_javascript:
-  - javascripts/home-mark.js?v=20261126
+  - javascripts/home-mark.js?v=20261203
 ```
 
 改完 CSS / JS，把日期往上加一天再构建。这不是洁癖：地址不变的话浏览器会拿缓存里的旧文件，
