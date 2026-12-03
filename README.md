@@ -38,7 +38,7 @@ pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
 
 ## 在线演示
 
-线上地址 <https://linternoka.github.io/zensical-swiss-template/>，要等仓库在 GitHub 上开启 Pages 之后才能访问。
+线上地址 <https://linternoka.github.io/zensical-swiss-template/>，由 GitHub Pages 从 `main` 构建发布。
 
 部署由 `.github/workflows/pages.yml` 负责：推送到 `main` 时自动构建并发布，也可以在 Actions 页面手动触发。
 
