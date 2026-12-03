@@ -2570,3 +2570,25 @@ body:has(.home) .home-ledger,
 body:has(.home) .home-foot {
   background-color: transparent;
 }
+
+/* ==========================================================================
+   宽表压到版心（原提交 2026-11-27，自实际在用的资料站回灌）
+   列多的表格在桌面会顶出内容区。容器改成块级并允许横向滚动，表格按内容收宽但
+   不超过容器，单元格允许断词：宽表在版心内折行，小表不被拉宽，只有连续英文、
+   公式这类折不开的长串才真的横向滚。
+   ========================================================================== */
+.md-typeset .md-typeset__table {
+  display: block;
+  overflow-x: auto;
+}
+.md-typeset .md-typeset__table table {
+  width: max-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  overflow-wrap: break-word;
+  word-break: normal;
+}

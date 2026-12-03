@@ -1480,3 +1480,43 @@ body[data-md-color-scheme="slate"] {
     border-left: 2px solid var(--md-default-fg-color);
   }
 }
+
+/* ── 悬停答案（原提交 2026-11-27，自实际在用的资料站回灌） ──
+   练习答案默认收着，鼠标停在提示上才展开；打印时展开答案、藏起提示，
+   印出来是一份带答案的卷子。 */
+.md-typeset .ans-toggle {
+  display: block;
+  margin: 0;
+}
+.md-typeset .ans-toggle .ans-hint {
+  color: var(--sw-mute);
+  border-bottom: 1px dashed var(--sw-mute);
+  cursor: help;
+}
+.md-typeset .ans-toggle .ans-body {
+  display: none;
+}
+.md-typeset .ans-toggle:hover .ans-body {
+  display: inline;
+}
+.md-typeset .ans-toggle:hover .ans-hint {
+  display: none;
+}
+@media print {
+  .md-typeset .ans-toggle .ans-body { display: inline; }
+  .md-typeset .ans-toggle .ans-hint { display: none; }
+}
+
+/* 打印：A4 印区比屏幕窄，列多的表格会顶出页面，缩字号并允许单元格内换行 */
+@media print {
+  .md-typeset table:not([class]) {
+    font-size: 8pt;
+    width: 100%;
+    max-width: 100%;
+  }
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td {
+    padding: 0.3em 0.35em;
+    word-break: break-word;
+  }
+}

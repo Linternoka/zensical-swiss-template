@@ -55,6 +55,7 @@
 | 分隔线 | `#cfcfc9` | 只在章节边界出现 |
 
 表格的第一列左对齐，数值列右对齐，这是 `extra.css` 里定的，不用手写对齐标记。
+列多的表格会压到版心内折行，不会横向顶出内容区。
 
 ## 4 代码
 
@@ -237,3 +238,11 @@ sequenceDiagram
 ```
 
 图片本身不放本页——模板仓库里没有截图库，留位置给你自己放。
+
+## 13 悬停答案
+
+练习答案默认收着，鼠标停在提示上才展开，打印的时候直接印出答案：
+
+<div class="ans-toggle"><span class="ans-hint">答案，悬停显示</span><span class="ans-body"><strong>B</strong></span></div>
+
+写法就是上面这一行 HTML：`ans-hint` 里放提示，`ans-body` 里放答案，外面那层 `ans-toggle` 负责切换。

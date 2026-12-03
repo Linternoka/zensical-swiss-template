@@ -78,11 +78,12 @@ python3 tools/logo-gen.py     # 需要 Pillow，只重生成位图时才装
 
 ## 缓存串
 
-`mkdocs.yml` 里有两行带 `?v=`：
+`mkdocs.yml` 里有三行带 `?v=`：
 
 ```yaml
 extra_css:
-  - stylesheets/swiss.css?v=20261203
+  - stylesheets/extra.css?v=20261204
+  - stylesheets/swiss.css?v=20261204
 extra_javascript:
   - javascripts/home-mark.js?v=20261203
 ```

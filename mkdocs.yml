@@ -98,8 +98,8 @@ markdown_extensions:
 # 地址不变的话浏览器拿的是缓存里的旧文件，改了半天看不到变化。
 extra_css:
   - stylesheets/glightbox.min.css
-  - stylesheets/extra.css
-  - stylesheets/swiss.css?v=20261203
+  - stylesheets/extra.css?v=20261204
+  - stylesheets/swiss.css?v=20261204
 
 extra_javascript:
   - javascripts/glightbox.min.js
